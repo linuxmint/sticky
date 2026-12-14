@@ -8,14 +8,14 @@ msgstr ""
 "Project-Id-Version: linuxmint\n"
 "Report-Msgid-Bugs-To: FULL NAME <EMAIL@ADDRESS>\n"
 "POT-Creation-Date: 2024-06-12 13:48+0100\n"
-"PO-Revision-Date: 2024-10-24 16:20+0000\n"
-"Last-Translator: Vasilis Kosmidis <Unknown>\n"
+"PO-Revision-Date: 2026-12-11 00:15+0000\n"
+"Last-Translator: Dimitris Spentzos <Unknown>\n"
 "Language-Team: Greek <el@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Launchpad-Export-Date: 2026-11-24 12:01+0000\n"
-"X-Generator: Launchpad (build 012091084314157d19ae714f55ef4c582ff0feb5)\n"
+"X-Launchpad-Export-Date: 2026-12-14 12:49+0000\n"
+"X-Generator: Launchpad (build f0ec40ff678377d166ab3b4f3cbe1631738a6d91)\n"
 
 #: usr/lib/sticky/common.py:150 usr/lib/sticky/manager.py:300
 msgid "Export..."
@@ -68,8 +68,8 @@ msgid ""
 "There is already a group named '%s'. This action will overwrite it. Continue "
 "anyway?"
 msgstr ""
-"Υπάρχει ήδη μια ομάδα με το όνομα '%s'. Αυτή η ενέργεια θα την "
-"αντικαταστήσει. Συνέχεια;"
+"Υπάρχει ήδη μια ομάδα με το όνομα «%s». Αυτή η ενέργεια θα την "
+"αντικαταστήσει. Συνέχεια ούτως ή άλλως;"
 
 #: usr/lib/sticky/common.py:279 usr/lib/sticky/manager.py:280
 msgid "Remove Group"
@@ -78,11 +78,11 @@ msgstr "Αφαίρεση ομάδας"
 #: usr/lib/sticky/common.py:279
 #, python-format
 msgid "Are you sure you want to remove the group %s?"
-msgstr "Είστε σίγουρος ότι θέλετε να αφαιρέσετε την ομάδα %s;"
+msgstr "Θέλετε σίγουρα να αφαιρέσετε την ομάδα «%s»;"
 
 #: usr/lib/sticky/common.py:331
 msgid "OK"
-msgstr "ΟΚ"
+msgstr "OK"
 
 #: usr/lib/sticky/common.py:354
 msgid "No"
@@ -94,7 +94,7 @@ msgstr "Ναι"
 
 #: usr/lib/sticky/common.py:365
 msgid "Don't ask me again"
-msgstr "Μη με ρωτήσεις ξανά"
+msgstr "Να μην γίνει ξανά ερώτηση"
 
 #: usr/lib/sticky/manager.py:108
 msgid "New"
@@ -122,7 +122,7 @@ msgstr "Αντίγραφο ασφαλείας"
 
 #: usr/lib/sticky/manager.py:290
 msgid "Restore Backups..."
-msgstr "Επαναφορά αντιγράφου ασφαλείας"
+msgstr "Επαναφορά αντιγράφων ασφαλείας..."
 
 #: usr/lib/sticky/manager.py:306 usr/lib/sticky/sticky.py:603
 #: usr/lib/sticky/sticky.py:919
@@ -135,7 +135,7 @@ msgstr "Συντομεύσεις πληκτρολογίου"
 
 #: usr/lib/sticky/manager.py:315 usr/lib/sticky/sticky.py:1156
 msgid "About"
-msgstr "Σχετικά"
+msgstr "Πληροφορίες"
 
 #: usr/lib/sticky/sticky.py:47
 msgid "Small Text"
@@ -183,7 +183,7 @@ msgstr "Πορτοκαλί"
 
 #: usr/lib/sticky/sticky.py:61
 msgid "Magenta"
-msgstr "Πορφυρό"
+msgstr "Ματζέντα"
 
 #: usr/lib/sticky/sticky.py:76
 msgid "Operations"
@@ -250,7 +250,7 @@ msgstr "Επισήμανση"
 #: usr/lib/sticky/sticky.py:91 usr/lib/sticky/sticky.py:501
 #: usr/lib/sticky/sticky.py:502
 msgid "Header"
-msgstr "Κεφαλίδα"
+msgstr "Επικεφαλίδα"
 
 #: usr/lib/sticky/sticky.py:96
 msgid "Top Left"
@@ -307,7 +307,7 @@ msgstr "Νέα σημείωση"
 
 #: usr/lib/sticky/sticky.py:210
 msgid "Format"
-msgstr "Διαμόρφωση"
+msgstr "Μορφοποίηση"
 
 #: usr/lib/sticky/sticky.py:409
 msgid "undo"
@@ -343,7 +343,7 @@ msgstr "Πάντα στην κορυφή"
 
 #: usr/lib/sticky/sticky.py:547
 msgid "Are you sure you want to remove this note?"
-msgstr "Είστε σίγουρος ότι θέλετε να διαγράψετε αυτή την σημείωση;"
+msgstr "Θέλετε σίγουρα να διαγράψετε αυτήν τη σημείωση;"
 
 #: usr/lib/sticky/sticky.py:607
 msgid "Show notes on all desktops"
@@ -351,7 +351,7 @@ msgstr "Εμφάνιση σημειώσεων σε όλες τις επιφάν�
 
 #: usr/lib/sticky/sticky.py:608
 msgid "Show in taskbar"
-msgstr "Προβολή στη μπάρα εργασιών"
+msgstr "Προβολή στη γραμμή εργασιών"
 
 #: usr/lib/sticky/sticky.py:609
 msgid "Tray icon"
@@ -359,7 +359,7 @@ msgstr "Εικονίδιο συστήματος"
 
 #: usr/lib/sticky/sticky.py:610
 msgid "Show the main window automatically"
-msgstr "Αυτόματη προβολή του κύριου παραθύρου"
+msgstr "Αυτόματη εμφάνιση του κύριου παραθύρου"
 
 #: usr/lib/sticky/sticky.py:611
 msgid "General"
@@ -379,7 +379,7 @@ msgstr "Προεπιλεγμένη θέση"
 
 #: usr/lib/sticky/sticky.py:622 usr/lib/sticky/sticky.py:627
 msgid "Cycle Colors"
-msgstr "Κυκλική Εναλλαγή Χρωμάτων"
+msgstr "Κυκλική εναλλαγή χρωμάτων"
 
 #: usr/lib/sticky/sticky.py:624 usr/lib/sticky/sticky.py:629
 msgid "Default color"
@@ -391,7 +391,7 @@ msgstr "Γραμματοσειρά"
 
 #: usr/lib/sticky/sticky.py:632
 msgid "Show spelling mistakes"
-msgstr "Προβολή ορθογραφικών λαθών"
+msgstr "Εμφάνιση ορθογραφικών λαθών"
 
 #: usr/lib/sticky/sticky.py:634 usr/lib/sticky/sticky.py:754
 #: usr/lib/sticky/sticky.py:851 usr/lib/sticky/sticky.py:883
@@ -414,11 +414,12 @@ msgstr "ώρες"
 #: usr/lib/sticky/sticky.py:641
 msgid "Set this to zero if you wish to keep all backups indefinitely"
 msgstr ""
-"Ορίστε το μηδέν, αν θέλετε να κρατήσετε όλα τα αντίγραφα ασφαλείας για πάντα"
+"Ορίστε αυτήν την επιλογή σε μηδέν αν επιθυμείτε να διατηρούνται επ' αόριστον "
+"όλα τα αντίγραφα ασφαλείας"
 
 #: usr/lib/sticky/sticky.py:642
 msgid "Number to keep"
-msgstr "Αριθμός αντιγράφων που θα τηρηθεί"
+msgstr "Πλήθος αντιγράφων προς διατήρηση"
 
 #: usr/lib/sticky/sticky.py:644
 msgid "Backups"
@@ -426,11 +427,11 @@ msgstr "Αντίγραφα ασφαλείας"
 
 #: usr/lib/sticky/sticky.py:648
 msgid "Start automatically"
-msgstr "Αυτόματη έναρξη"
+msgstr "Αυτόματη εκκίνηση"
 
 #: usr/lib/sticky/sticky.py:649
 msgid "Show notes on the screen"
-msgstr "Προβολή σημειώσεων στην οθόνη"
+msgstr "Εμφάνιση σημειώσεων στην οθόνη"
 
 #: usr/lib/sticky/sticky.py:650
 msgid "Automatic start"
@@ -445,8 +446,8 @@ msgid ""
 "Would you like to import your notes from Gnote? This will not change your "
 "Gnote notes in any way."
 msgstr ""
-"Θέλετε να εισάγετε τις σημειώσεις σας από το Gnote; Δεν θα τροποποιηθούν με "
-"κανένα τρόπο."
+"Θέλετε να εισαγάγετε τις σημειώσεις σας από το Gnote; Δεν θα γίνει καμία "
+"τροποποίηση των σημειώσεων Gnote σας."
 
 #: usr/lib/sticky/sticky.py:875
 msgid "Group 1"
@@ -458,7 +459,7 @@ msgstr "Αριστερό κλικ για εναλλαγή σημειώσεων"
 
 #: usr/lib/sticky/sticky.py:885
 msgid "Middle click to toggle the manager"
-msgstr "Μεσαίο κλικ για εναλλαγή του διαχειριστή"
+msgstr "Μεσαίο κλικ για εναλλαγή του εργαλείου διαχείρισης"
 
 #: usr/lib/sticky/sticky.py:903
 msgid "Manage Notes"
@@ -482,8 +483,8 @@ msgstr "Νέα σημείωση"
 
 #: usr/share/sticky/manager.ui.h:4
 msgid "Remove selected note"
-msgstr "Διαγραφή επιλεγμένης σημείωσης"
+msgstr "Αφαίρεση επιλεγμένης σημείωσης"
 
 #: usr/share/sticky/manager.ui.h:5
 msgid "Duplicate selected note"
-msgstr "Δημιουργία διπλότυπης σημείωσης από την επιλεγμένη"
+msgstr "Δημιουργία διπλότυπης σημείωσης για την επιλεγμένη"

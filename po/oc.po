@@ -8,14 +8,14 @@ msgstr ""
 "Project-Id-Version: linuxmint\n"
 "Report-Msgid-Bugs-To: FULL NAME <EMAIL@ADDRESS>\n"
 "POT-Creation-Date: 2024-06-12 13:48+0100\n"
-"PO-Revision-Date: 2024-06-12 15:56+0000\n"
+"PO-Revision-Date: 2026-11-26 08:53+0000\n"
 "Last-Translator: Quentin PAGÈS <Unknown>\n"
 "Language-Team: Occitan (post 1500) <oc@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Launchpad-Export-Date: 2026-11-24 12:01+0000\n"
-"X-Generator: Launchpad (build 012091084314157d19ae714f55ef4c582ff0feb5)\n"
+"X-Launchpad-Export-Date: 2026-12-14 12:49+0000\n"
+"X-Generator: Launchpad (build f0ec40ff678377d166ab3b4f3cbe1631738a6d91)\n"
 
 #: usr/lib/sticky/common.py:150 usr/lib/sticky/manager.py:300
 msgid "Export..."
@@ -56,7 +56,7 @@ msgstr "Restaurar"
 
 #: usr/lib/sticky/common.py:255
 msgid "Unable to restore: invalid or corrupted backup file"
-msgstr "Restauracion impossibla : fichièr de salvagarda invalid o corromput"
+msgstr "Restauracion impossibla : fichièr de salvagarda invalid o corromput"
 
 #: usr/lib/sticky/common.py:268
 msgid "Overwrite Existing Group"
@@ -68,7 +68,7 @@ msgid ""
 "There is already a group named '%s'. This action will overwrite it. Continue "
 "anyway?"
 msgstr ""
-"I a ja un grop apelat « %s ». Aquesta accion l'espotirà. Contunhar malgrat "
+"I a ja un grop apelat « %s ». Aquesta accion l'espotirà. Contunhar malgrat "
 "tot ?"
 
 #: usr/lib/sticky/common.py:279 usr/lib/sticky/manager.py:280
@@ -82,7 +82,7 @@ msgstr "Volètz vertadièrament suprimir lo grop %s ?"
 
 #: usr/lib/sticky/common.py:331
 msgid "OK"
-msgstr "Validar"
+msgstr "D’acòrdi"
 
 #: usr/lib/sticky/common.py:354
 msgid "No"
@@ -94,7 +94,7 @@ msgstr "Òc"
 
 #: usr/lib/sticky/common.py:365
 msgid "Don't ask me again"
-msgstr "Demandar pas mai"
+msgstr "Me demandar pas mai"
 
 #: usr/lib/sticky/manager.py:108
 msgid "New"
@@ -199,7 +199,7 @@ msgstr "Desplaçar la seleccion cap aval"
 
 #: usr/lib/sticky/sticky.py:79
 msgid "Undo"
-msgstr "Anullar"
+msgstr "Desfar"
 
 #: usr/lib/sticky/sticky.py:80
 msgid "Redo"
@@ -379,7 +379,7 @@ msgstr "Posicion per defaut"
 
 #: usr/lib/sticky/sticky.py:622 usr/lib/sticky/sticky.py:627
 msgid "Cycle Colors"
-msgstr "Repetir las colors"
+msgstr "Far virar las colors"
 
 #: usr/lib/sticky/sticky.py:624 usr/lib/sticky/sticky.py:629
 msgid "Default color"
@@ -391,7 +391,7 @@ msgstr "Polissa"
 
 #: usr/lib/sticky/sticky.py:632
 msgid "Show spelling mistakes"
-msgstr "Verificar l’ortografia"
+msgstr "Afichar las fautas d'ortografia"
 
 #: usr/lib/sticky/sticky.py:634 usr/lib/sticky/sticky.py:754
 #: usr/lib/sticky/sticky.py:851 usr/lib/sticky/sticky.py:883
@@ -413,7 +413,8 @@ msgstr "oras"
 
 #: usr/lib/sticky/sticky.py:641
 msgid "Set this to zero if you wish to keep all backups indefinitely"
-msgstr "Causir la valor zèro per limitar pas las salvagardas"
+msgstr ""
+"Definir aquesta valor a zèro per gardar totas las salvagardas indefinidament"
 
 #: usr/lib/sticky/sticky.py:642
 msgid "Number to keep"
@@ -457,7 +458,7 @@ msgstr "Clic esquèr per alternar las nòtas"
 
 #: usr/lib/sticky/sticky.py:885
 msgid "Middle click to toggle the manager"
-msgstr "Clic del mitan per bascular al gestionari"
+msgstr "Clic del mitan per afichar/amagar lo gestionari"
 
 #: usr/lib/sticky/sticky.py:903
 msgid "Manage Notes"
