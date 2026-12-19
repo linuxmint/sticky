@@ -247,10 +247,12 @@ class FileHandler(GObject.Object):
             # todo: needs validation here to ensure the file type is correct, and while we're at it, the validation
             # should really be added to load_notes() as well
 
-            self.notes_lists = info
-            self.save_note_list()
+            if confirm(_("Overwrite Existing Notes"), _("Import will overwrite existing notes with the imported ones. Continue anyway?"), self.window):
+                self.notes_lists = info
+                self.save_note_list()
 
-            self.emit('lists-changed')
+                self.emit('lists-changed')
+
         except Exception as e:
             message = Gtk.MessageDialog(text=_("Unable to restore: invalid or corrupted backup file"),
                                         buttons=Gtk.ButtonsType.CLOSE, transient_for=window)
