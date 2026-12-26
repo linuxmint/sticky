@@ -1034,8 +1034,8 @@ class Application(Gtk.Application):
         min_y = workarea.y
         max_y = workarea.y + workarea.height
 
-        x_end = x + self.settings.get_uint('default-height')
-        y_end = y + self.settings.get_uint('default-width')
+        x_end = x + self.settings.get_uint('default-width')
+        y_end = y + self.settings.get_uint('default-height')
 
         if x < min_x or x_end > max_x or y < min_y or y_end > max_y:
             # the calculated location wont work, so put the new note near the top left corner
@@ -1054,12 +1054,12 @@ class Application(Gtk.Application):
         workarea_rect = Gdk.Monitor.get_workarea(monitor)
         direction = [1, 1]
         if parent:
-            if parent.x > (workarea_rect.width / 2):
+            if parent.x > (workarea_rect.x + workarea_rect.width / 2):
                 x = parent.x - 20
                 direction[0] = -1
             else:
                 x = parent.x + 20
-            if parent.y > (workarea_rect.height / 2):
+            if parent.y > (workarea_rect.y + workarea_rect.height / 2):
                 y = parent.y - 60
                 direction[1] = -1
             else:
@@ -1067,19 +1067,19 @@ class Application(Gtk.Application):
         else:
             pos_y, pos_x = self.settings.get_string('default-position').split('-')
             if pos_x == 'right':
-                x = workarea_rect.width - self.settings.get_uint('default-width') - 20
+                x = workarea_rect.x + workarea_rect.width - self.settings.get_uint('default-width') - 20
                 direction[0] = -1
             elif pos_x == 'center':
-                x = workarea_rect.width / 2 - self.settings.get_uint('default-width') / 2
+                x = workarea_rect.x + workarea_rect.width / 2 - self.settings.get_uint('default-width') / 2
             else:
-                x = 20
+                x = workarea_rect.x + 20
             if pos_y == 'bottom':
-                y = workarea_rect.height - self.settings.get_uint('default-height') - 60
+                y = workarea_rect.y + workarea_rect.height - self.settings.get_uint('default-height') - 60
                 direction[1] = -1
             elif pos_y == 'center':
-                y = workarea_rect.height / 2 - self.settings.get_uint('default-height') / 2
+                y = workarea_rect.y + workarea_rect.height / 2 - self.settings.get_uint('default-height') / 2
             else:
-                y = 20
+                y = workarea_rect.y + 20
         
         return (x, y, direction)
 
