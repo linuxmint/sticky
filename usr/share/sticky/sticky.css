@@ -74,6 +74,27 @@
 }
 
 
+/* The scrolled window and title bar provide the translucent backgrounds. */
+#sticky-note.transparent-note,
+#sticky-note.transparent-note decoration,
+#sticky-note.transparent-note scrolledwindow,
+#sticky-note.transparent-note textview,
+#sticky-note.transparent-note textview text,
+#sticky-note.transparent-note #title-bar {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+}
+
+#sticky-note.light-text #title-bar,
+#sticky-note.light-text #title,
+#sticky-note.light-text #window-button,
+#sticky-note.light-text textview text {
+    color: white;
+    caret-color: white;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
 #title-bar {
     padding-left: 10px;
     padding-right: 10px;
