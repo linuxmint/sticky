@@ -144,6 +144,12 @@ class Note(Gtk.Window):
             name='sticky-note'
         )
 
+        # The visual must be chosen before realization, even if transparency
+        # is enabled later while this note is visible.
+        visual = self.get_screen().get_rgba_visual()
+        if visual is not None:
+            self.set_visual(visual)
+
         if self.color == 'cycle':
             if self.app.settings.get_string('last-color') == '':
                 last_color = self.color
@@ -160,6 +166,7 @@ class Note(Gtk.Window):
 
         context = self.get_style_context()
         context.add_class(self.color)
+        self.update_appearance()
 
         if self.app.settings.get_boolean('desktop-window-state'):
             self.stick()
@@ -525,6 +532,18 @@ class Note(Gtk.Window):
 
         text_button.set_popup(menu)
 
+    def update_appearance(self):
+        context = self.get_style_context()
+        if self.app.transparency:
+            context.add_class('transparent-note')
+        else:
+            context.remove_class('transparent-note')
+
+        if self.app.transparency and self.app.settings.get_boolean('light-text'):
+            context.add_class('light-text')
+        else:
+            context.remove_class('light-text')
+
     def set_color(self, menu, color):
         if color == self.color:
             return
@@ -600,6 +619,11 @@ class Note(Gtk.Window):
 
         return Gdk.EVENT_STOP
 
+class TransparencySpinButton(GSettingsSpinButton):
+    # Apply changes immediately without leaving a timer when Preferences closes.
+    def apply_later(self, spin):
+        self.set_value(spin.get_value_as_int())
+
 class SettingsWindow(XApp.PreferencesWindow):
     def __init__(self, app):
         super(SettingsWindow, self).__init__(skip_taskbar_hint=False, title=_("Preferences"))
@@ -616,6 +640,12 @@ class SettingsWindow(XApp.PreferencesWindow):
         page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
         page.pack_start(GSettingsSpinButton(_("Default height"), SCHEMA, 'default-height', mini=50, maxi=2000, step=10), False, False, 0)
         page.pack_start(GSettingsSpinButton(_("Default width"), SCHEMA, 'default-width', mini=50, maxi=2000, step=10), False, False, 0)
+        self.transparency = TransparencySpinButton(_("Background transparency"), SCHEMA,
+                                                   'background-transparency', step=1, units="%")
+        self.light_text = GSettingsSwitch(_("Use light text on transparent notes"), SCHEMA, 'light-text')
+        page.pack_start(self.transparency, False, False, 0)
+        page.pack_start(self.light_text, False, False, 0)
+        self.update_appearance_controls(app)
         start_posititions = [(x, y) for x, y in START_POSITIONS.items()]
         page.pack_start(GSettingsComboBox(_("Default position"), SCHEMA, 'default-position', options=start_posititions, valtype=str), False, False, 0)
         try:
@@ -652,6 +682,14 @@ class SettingsWindow(XApp.PreferencesWindow):
         self.add_page(page, 'autostart', _("Automatic start"))
 
         self.show_all()
+
+    def update_appearance_controls(self, app):
+        self.transparency.set_sensitive(app.supports_transparency)
+        self.light_text.set_sensitive(bool(app.transparency))
+        tooltip = None
+        if not app.supports_transparency:
+            tooltip = _("Background transparency is not supported by this display.")
+        self.transparency.set_tooltip_text(tooltip)
 
 class ShortcutsWindow(Gtk.ShortcutsWindow):
     def __init__(self):
@@ -795,7 +833,15 @@ class Application(Gtk.Application):
         provider = Gtk.CssProvider()
         provider.load_from_path(STYLE_SHEET_PATH)
 
-        Gtk.StyleContext.add_provider_for_screen (Gdk.Screen.get_default(), provider, 600)
+        screen = Gdk.Screen.get_default()
+        Gtk.StyleContext.add_provider_for_screen(screen, provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
+        self.transparency_css = Gtk.CssProvider()
+        Gtk.StyleContext.add_provider_for_screen(screen, self.transparency_css, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION + 1)
+        self.transparency = 0
+        self.composited_id = screen.connect('composited-changed', self.update_appearance)
+        self.settings.connect('changed::background-transparency', self.update_appearance)
+        self.settings.connect('changed::light-text', self.update_appearance)
+        self.update_appearance()
 
         self.load_notes()
 
@@ -813,6 +859,31 @@ class Application(Gtk.Application):
             self.open_manager()
 
         self.has_activated = True
+
+    def update_appearance(self, *args):
+        screen = Gdk.Screen.get_default()
+        self.supports_transparency = screen.is_composited() and screen.get_rgba_visual() is not None
+        transparency = self.settings.get_uint('background-transparency') if self.supports_transparency else 0
+
+        if self.transparency != transparency:
+            self.transparency = transparency
+            self.update_transparency_css()
+
+        for note in self.notes:
+            note.update_appearance()
+        if self.settings_window:
+            self.settings_window.update_appearance_controls(self)
+
+    def update_transparency_css(self):
+        # Paint each background once, without fading the text or controls.
+        rules = []
+        if self.transparency:
+            alpha = (100 - self.transparency) / 100
+            for color in COLORS:
+                selector = f"#sticky-note.transparent-note.{color}"
+                rules.append(f"{selector} scrolledwindow {{ background-color: alpha(@{color}1, {alpha}); }}")
+                rules.append(f"{selector} #title-bar {{ background-color: alpha(@{color}2, {alpha}); }}")
+        self.transparency_css.load_from_data("\n".join(rules).encode())
 
     def do_dbus_register(self, connection, object_path):
         dbus_interface_info = Gio.DBusNodeInfo.new_for_xml(DBUS_INTERFACE_XML)
@@ -1261,6 +1332,11 @@ class Application(Gtk.Application):
 
     def quit_app(self, *args):
         self.file_handler.flush()
+
+        screen = Gdk.Screen.get_default()
+        screen.disconnect(self.composited_id)
+        self.settings.disconnect_by_func(self.update_appearance)
+        Gtk.StyleContext.remove_provider_for_screen(screen, self.transparency_css)
 
         for note in self.notes:
             note.destroy()

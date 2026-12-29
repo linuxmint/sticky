@@ -20,6 +20,24 @@
       </description>
     </key>
 
+    <key name='background-transparency' type='u'>
+      <range min='0' max='100'/>
+      <default>0</default>
+      <summary>Note background transparency</summary>
+      <description>
+        The percentage of transparency applied to note backgrounds and title bars.
+        A value of 0 keeps the original opaque appearance.
+      </description>
+    </key>
+
+    <key name='light-text' type='b'>
+      <default>false</default>
+      <summary>Use light text on transparent notes</summary>
+      <description>
+        Use light text with a dark shadow for readability on dark backgrounds.
+      </description>
+    </key>
+
     <key name='default-position' type='s'>
       <default>"top-left"</default>
       <summary>Default Position</summary>
